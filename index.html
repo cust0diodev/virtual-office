@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escritório Virtual</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem;color:#1c2430}
+#room{position:relative;width:480px;max-width:92vw;height:320px;border:2px solid #6d28d9;border-radius:12px;background:#f6f4ef}
+#player{position:absolute;width:22px;height:22px;border-radius:50%;background:#6d28d9}
+.agent{position:absolute;padding:.35rem .6rem;border-radius:999px;background:#fff;border:1px solid #999;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Escritório Virtual</h1>
+<p>Ande com <strong>W A S D</strong> e clique num agente para consultar o estado.</p>
+<div id="room" aria-label="Sala da equipe">
+  <div id="player" style="left:40px;top:40px"></div>
+  <button class="agent" style="left:300px;top:60px" data-state="sem tarefa no momento">Lira · triagem</button>
+  <button class="agent" style="left:320px;top:220px" data-state="sem tarefa no momento">Nilo · desempenho</button>
+</div>
+<p id="status" role="status">Nenhuma consulta ainda.</p>
+<script>
+const player=document.getElementById('player');let x=40,y=40;
+addEventListener('keydown',(e)=>{const k=e.key.toLowerCase();
+  if(k==='w')y-=12; if(k==='s')y+=12; if(k==='a')x-=12; if(k==='d')x+=12;
+  x=Math.max(0,Math.min(450,x)); y=Math.max(0,Math.min(290,y));
+  player.style.left=x+'px'; player.style.top=y+'px';});
+document.querySelectorAll('.agent').forEach((a)=>a.addEventListener('click',()=>{
+  document.getElementById('status').textContent=a.textContent+': '+a.dataset.state+' (consulta nao cria tarefa).';}));
+</script>
+</body>
+</html>
